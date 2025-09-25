@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - Админ панель{% endblock %}
+
+{% block content %}
+<div class="admin-nav">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h2 class="mb-0"><i class="fas fa-edit me-2"></i>{{ title }}</h2>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-1"></i>Назад к панели
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-4">
+                            {{ form.title.label(class="form-label fw-bold") }}
+                            {{ form.title(class="form-control form-control-lg") }}
+                            {% if form.title.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.title.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-4">
+                            {{ form.excerpt.label(class="form-label fw-bold") }}
+                            {{ form.excerpt(class="form-control", rows="3") }}
+                            {% if form.excerpt.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.excerpt.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-4">
+                            {{ form.featured_image.label(class="form-label fw-bold") }}
+                            {{ form.featured_image(class="form-control") }}
+                            {% if form.featured_image.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.featured_image.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <small class="form-text text-muted">Вставьте URL изображения</small>
+                        </div>
+                        
+                        <div class="mb-4">
+                            {{ form.content.label(class="form-label fw-bold") }}
+                            {{ form.content(class="form-control", rows="15") }}
+                            {% if form.content.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.content.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="form-check">
+                                {{ form.is_published(class="form-check-input") }}
+                                {{ form.is_published.label(class="form-check-label fw-bold") }}
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex gap-3">
+                            {{ form.submit(class="btn btn-primary btn-lg") }}
+                            <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary btn-lg">Отмена</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.form-control-lg {
+    font-size: 1.1rem;
+    padding: 15px;
+}
+
+.form-control {
+    font-size: 1rem;
+    padding: 12px 15px;
+}
+
+.form-label {
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.form-text {
+    font-size: 0.9rem;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-lg {
+    padding: 12px 30px;
+    font-weight: 500;
+}
+</style>
+{% endblock %}

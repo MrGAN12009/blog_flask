@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Админ панель - Мой Блог{% endblock %}
+
+{% block content %}
+<div class="admin-nav">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h2 class="mb-0"><i class="fas fa-tachometer-alt me-2"></i>Админ панель</h2>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="{{ url_for('admin.new_post') }}" class="btn btn-primary">
+                    <i class="fas fa-plus me-1"></i>Новый пост
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-4">
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-newspaper text-primary mb-2" style="font-size: 2rem;"></i>
+                    <h4 class="fw-bold">{{ posts|length }}</h4>
+                    <p class="text-muted mb-0">Всего постов</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-eye text-success mb-2" style="font-size: 2rem;"></i>
+                    <h4 class="fw-bold">{{ posts|selectattr('is_published')|list|length }}</h4>
+                    <p class="text-muted mb-0">Опубликовано</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-clock text-warning mb-2" style="font-size: 2rem;"></i>
+                    <h4 class="fw-bold">{{ posts|rejectattr('is_published')|list|length }}</h4>
+                    <p class="text-muted mb-0">Черновики</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-calendar text-info mb-2" style="font-size: 2rem;"></i>
+                    <h4 class="fw-bold">{{ posts|selectattr('created_at')|list|length }}</h4>
+                    <p class="text-muted mb-0">За этот месяц</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Posts Table -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0"><i class="fas fa-list me-2"></i>Управление постами</h5>
+        </div>
+        <div class="card-body p-0">
+            {% if posts %}
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Заголовок</th>
+                            <th>Статус</th>
+                            <th>Дата создания</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for post in posts %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    {% if post.featured_image %}
+                                    <img src="{{ post.featured_image }}" class="rounded me-3" style="width: 50px; height: 50px; object-fit: cover;" alt="{{ post.title }}">
+                                    {% else %}
+                                    <div class="bg-light rounded me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                        <i class="fas fa-image text-muted"></i>
+                                    </div>
+                                    {% endif %}
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">{{ post.title }}</h6>
+                                        <small class="text-muted">{{ post.excerpt[:50] }}{% if post.excerpt|length > 50 %}...{% endif %}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                {% if post.is_published %}
+                                <span class="badge bg-success">Опубликован</span>
+                                {% else %}
+                                <span class="badge bg-warning">Черновик</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <small class="text-muted">
+                                    {{ post.created_at.strftime('%d.%m.%Y %H:%M') }}
+                                </small>
+                            </td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{{ url_for('blog.post_detail', post_id=post.id) }}" class="btn btn-outline-primary" title="Просмотр">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="{{ url_for('admin.edit_post', post_id=post.id) }}" class="btn btn-outline-secondary" title="Редактировать">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form method="POST" action="{{ url_for('admin.delete_post', post_id=post.id) }}" class="d-inline" onsubmit="return confirm('Вы уверены, что хотите удалить этот пост?')">
+                                        <button type="submit" class="btn btn-outline-danger" title="Удалить">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-newspaper text-muted mb-3" style="font-size: 3rem;"></i>
+                <h5 class="text-muted">Нет постов</h5>
+                <p class="text-muted">Создайте свой первый пост!</p>
+                <a href="{{ url_for('admin.new_post') }}" class="btn btn-primary">
+                    <i class="fas fa-plus me-1"></i>Создать пост
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

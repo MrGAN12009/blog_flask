@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Мой Блог{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div class="hero-content">
+                    <h1 class="display-4 fw-bold mb-4">Добро пожаловать в мой блог</h1>
+                    <p class="lead mb-4">Здесь я делюсь своими мыслями, опытом и находками в мире технологий, дизайна и не только.</p>
+                    <a href="{{ url_for('blog.blog_index') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-book-open me-2"></i>Читать блог
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="text-center">
+                    <i class="fas fa-blog" style="font-size: 8rem; opacity: 0.3;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Posts -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="display-5 fw-bold mb-3">Последние посты</h2>
+                <p class="text-muted">Самые свежие статьи и размышления</p>
+            </div>
+        </div>
+        
+        {% if posts %}
+        <div class="row">
+            {% for post in posts %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100">
+                    {% if post.featured_image %}
+                    <img src="{{ post.featured_image }}" class="card-img-top" alt="{{ post.title }}">
+                    {% else %}
+                    <div class="card-img-top bg-gradient d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); height: 250px;">
+                        <i class="fas fa-image text-white" style="font-size: 3rem; opacity: 0.7;"></i>
+                    </div>
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">{{ post.title }}</h5>
+                        <p class="card-text text-muted flex-grow-1">
+                            {{ post.excerpt or post.content[:150] + '...' if post.content|length > 150 else post.content }}
+                        </p>
+                        <div class="post-meta mb-3">
+                            <i class="fas fa-calendar me-1"></i>
+                            {{ post.created_at.strftime('%d.%m.%Y') }}
+                        </div>
+                        <a href="{{ url_for('blog.post_detail', post_id=post.id) }}" class="btn btn-primary">
+                            <i class="fas fa-arrow-right me-1"></i>Читать далее
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="row mt-5">
+            <div class="col-12 text-center">
+                <a href="{{ url_for('blog.blog_index') }}" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-list me-2"></i>Все посты
+                </a>
+            </div>
+        </div>
+        {% else %}
+        <div class="row">
+            <div class="col-12 text-center">
+                <div class="card">
+                    <div class="card-body py-5">
+                        <i class="fas fa-newspaper text-muted mb-3" style="font-size: 3rem;"></i>
+                        <h4 class="text-muted">Пока нет постов</h4>
+                        <p class="text-muted">Скоро здесь появятся интересные статьи!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="text-center">
+                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-code fa-2x"></i>
+                    </div>
+                    <h5 class="fw-bold">Технологии</h5>
+                    <p class="text-muted">Статьи о программировании, веб-разработке и современных технологиях</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="text-center">
+                    <div class="bg-secondary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-palette fa-2x"></i>
+                    </div>
+                    <h5 class="fw-bold">Дизайн</h5>
+                    <p class="text-muted">Размышления о дизайне, UX/UI и визуальном творчестве</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="text-center">
+                    <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-lightbulb fa-2x"></i>
+                    </div>
+                    <h5 class="fw-bold">Идеи</h5>
+                    <p class="text-muted">Личные размышления, идеи и жизненный опыт</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
